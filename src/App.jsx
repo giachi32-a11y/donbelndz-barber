@@ -442,17 +442,30 @@ export default function App() {
     
     {dataSel && !chiuso && !loading && !isPast && (
       <>
-        <div style={{display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap:'10px', width:'100%', marginTop:'30px'}}>
-          {getTimes().map(t => {
-            const isBusy = occupati.includes(t);
-            return ( <button key={t} disabled={isBusy} onClick={() => setOraSel(t)} style={{padding:'14px 0', borderRadius:'12px', border: oraSel === t ? `1px solid ${THEME.gold}` : '1px solid #222', background: isBusy ? '#111' : (oraSel === t ? THEME.goldGradient : 'rgba(255,255,255,0.05)'), color: isBusy ? '#444' : (oraSel === t ? '#000' : '#fff'), fontWeight:'700', textDecoration: isBusy ? 'line-through' : 'none'}}>{isBusy ? "Pieno" : t}</button> );
-          })}
-        </div>
-        {tuttoPieno && (
-          <div style={{marginTop: '30px', padding: '20px', background: 'rgba(212, 175, 55, 0.05)', borderRadius: '14px', border: `1px solid ${THEME.gold}`, width: '100%', boxSizing: 'border-box'}}>
-            <p style={{fontSize: '0.9rem', marginBottom: '10px'}}>Posti esauriti!</p>
-            <button onClick={() => navigate('/lista-attesa')} style={{...styles.mainButton, fontSize: '0.85rem', padding: '12px 20px'}}> AVVISAMI SE SI LIBERA UN POSTO 🔔 </button>
-          </div>
+        <div style={{display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap:'6px', width:'100%', marginTop:'16px'}}>
+  {getTimes().map(t => {
+    const isBusy = occupati.includes(t);
+    return (
+      <button
+        key={t}
+        disabled={isBusy}
+        onClick={() => setOraSel(t)}
+        style={{
+          padding:'8px 2px',
+          borderRadius:'8px',
+          fontSize:'0.78rem',
+          border: oraSel === t ? `1px solid ${THEME.gold}` : '1px solid #222',
+          background: isBusy ? '#111' : (oraSel === t ? THEME.goldGradient : 'rgba(255,255,255,0.05)'),
+          color: isBusy ? '#444' : (oraSel === t ? '#000' : '#fff'),
+          fontWeight:'700',
+          textDecoration: isBusy ? 'line-through' : 'none'
+        }}
+      >
+        {isBusy ? "Pieno" : t}
+      </button>
+    );
+  })}
+</div>
         )}
       </>
     )}
