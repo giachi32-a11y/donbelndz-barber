@@ -11,7 +11,7 @@ const THEME = {
   radius: '16px'
 };
 
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxHxqKuwv8vJrcINobtnwD5gfNJH2ENX_k8aZUYW9sRjWNUEzBIBDjJf2N5_06bxzjpjQ/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbysj8J6dbBV-fFA78zz0FPKAzmW4sI2SgDw5nyxtrz8zBsY2IsPaC209bzaMPRki1aQIA/exec";
 
 const styles = {
   splash: { position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: '#000', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', zIndex: 9999, transition: 'opacity 0.8s ease' },
