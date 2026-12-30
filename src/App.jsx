@@ -263,7 +263,7 @@ export default function App() {
     ];
   };
 
-  const servizi = [{n: "Combo Taglio + Barba Deluxe", p: "25,00 €"}, {n: "Taglio uomo", p: "17,00 €"}, {n: "Taglio senior", p: "15,00 €"}, {n: "Taglio ragazzo", p: "15,00 €"}, {n: "Taglio bambino", p: "12,00 €"}, {n: "Barba deluxe", p: "10,00 €"}];
+  const servizi = [{n: "Combo Taglio + Barba Deluxe", p: "25,00 €"}, {n: "Taglio uomo", p: "17,00 €"}, {n: "Taglio senior", p: "15,00 €"}, {n: "Taglio ragazzo", p: "15,00 €"}, {n: "Taglio bambino", p: "12,00 €"}, {n: "Taglio barba", p: "15,00 €"}];
   const slots = getTimes();
   const tuttoPieno = slots.length > 0 && slots.every(t => occupati.includes(t));
 
