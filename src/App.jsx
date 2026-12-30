@@ -536,7 +536,7 @@ export default function App() {
                 border: '1px solid rgba(255, 69, 58, 0.35)',
                 borderRadius: '10px'
               }}>
-                Attenzione: in caso di assenza senza preavviso o disdetta tardiva, alla prossima prenotazione ti verrà addebitato l'importo di questo servizio.
+                Attenzione: in caso di assenza senza preavviso o disdetta tardiva, alla prossima prenotazione ti verrà addebitato il 50% dell’importo del servizio.
               </p>
               
               {/* Tasto Recensione Google */}
