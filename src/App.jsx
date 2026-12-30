@@ -358,7 +358,7 @@ export default function App() {
       <p style={{fontSize: '0.8rem', color: '#888', marginBottom: '12px', fontStyle: 'italic'}}>Comprensivi di taglio</p>
       {[
         {n: "Decolorazione", p: "70,00 €"},
-        {n: "Mesh", p: "60,00 €"}
+        {n: "Mèches", p: "60,00 €"}
       ].map(s => (
         <div key={s.n} onClick={() => { localStorage.setItem('serv', s.n); navigate('/prenota'); }} 
              style={{...styles.serviceCard, border: `1px solid ${THEME.gold}44`, background: 'rgba(212, 175, 55, 0.05)', margin: '0 auto 8px auto', padding: '12px 18px'}}>
