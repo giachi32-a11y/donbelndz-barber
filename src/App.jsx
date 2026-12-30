@@ -442,7 +442,7 @@ export default function App() {
     
     {dataSel && !chiuso && !loading && !isPast && (
       <>
-        <div style={{display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap:'6px', width:'100%', marginTop:'16px'}}>
+        <div style={{display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap:'8px', width:'100%', marginTop:'22px'}}>
   {getTimes().map(t => {
     const isBusy = occupati.includes(t);
     return (
@@ -451,9 +451,9 @@ export default function App() {
         disabled={isBusy}
         onClick={() => setOraSel(t)}
         style={{
-          padding:'8px 2px',
-          borderRadius:'8px',
-          fontSize:'0.78rem',
+          padding:'11px 4px',
+          borderRadius:'10px',
+          fontSize:'0.82rem',
           border: oraSel === t ? `1px solid ${THEME.gold}` : '1px solid #222',
           background: isBusy ? '#111' : (oraSel === t ? THEME.goldGradient : 'rgba(255,255,255,0.05)'),
           color: isBusy ? '#444' : (oraSel === t ? '#000' : '#fff'),
