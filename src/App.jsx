@@ -466,7 +466,6 @@ export default function App() {
     );
   })}
 </div>
-        )}
       </>
     )}
     {oraSel && <button onClick={() => navigate('/dati-cliente')} style={{...styles.mainButton, marginTop:'40px', width:'100%'}}>CONTINUA</button>}
