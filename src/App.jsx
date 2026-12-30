@@ -518,17 +518,31 @@ export default function App() {
   </div>
 } />
 
-          <Route path="/conferma-finale" element={
+                    <Route path="/conferma-finale" element={
             <div style={{textAlign:'center', paddingTop:'80px', display:'flex', flexDirection:'column', alignItems:'center'}}>
               <div style={{fontSize:'60px'}}>✅</div>
               <h2 style={{color: THEME.gold, fontSize:'2rem'}}>CONFERMATO!</h2>
               <p>Ciao {nome}, ci vediamo il {dataSel} alle {oraSel}!</p>
               <p style={{fontSize:'0.8rem', opacity:0.6, marginTop:'10px'}}>Riceverai un'email di conferma all'indirizzo {email}</p>
+              <p style={{
+                fontSize: '0.82rem',
+                color: '#FF453A',
+                fontWeight: '700',
+                lineHeight: '1.5',
+                maxWidth: '320px',
+                marginTop: '14px',
+                padding: '10px 14px',
+                background: 'rgba(255, 69, 58, 0.08)',
+                border: '1px solid rgba(255, 69, 58, 0.35)',
+                borderRadius: '10px'
+              }}>
+                Attenzione: in caso di assenza senza preavviso o mancata disdetta entro il giorno prima, alla prossima prenotazione ti verrà addebitato l'importo di questo servizio.
+              </p>
               
               {/* Tasto Recensione Google */}
               <button 
                 onClick={() => window.open('https://g.page/r/Cd-4yltycJOLEBM/review', '_blank')} 
-                style={{...styles.mainButton, marginTop:'40px', backgroundColor: '#ffffff', color: '#000000'}}
+                style={{...styles.mainButton, marginTop:'32px', backgroundColor: '#ffffff', color: '#000000'}}
               >
                 LASCIA UNA RECENSIONE 🫶🏻
               </button>
