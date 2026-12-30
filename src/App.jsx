@@ -55,6 +55,7 @@ export default function App() {
   const [datiExtra, setDatiExtra] = useState({ nome: '', email: '', tel: '' });
   const [mieiAppuntamenti, setMieiAppuntamenti] = useState([]);
   const [telRicerca, setTelRicerca] = useState('');
+  const [emailRicerca, setEmailRicerca] = useState('');
   const [stepDisdetta, setStepDisdetta] = useState('ricerca'); 
   const [codiceInserito, setCodiceInserito] = useState('');
   const [appuntamentoDaCancellare, setAppuntamentoDaCancellare] = useState(null);
@@ -176,13 +177,20 @@ export default function App() {
   };
 
   const cercaAppuntamenti = async () => {
-    if (!telRicerca) return alert("Inserisci il tuo numero di telefono.");
+    const cleanTel = telRicerca.replace(/\s+/g, '');
+    const cleanEmail = emailRicerca.trim().toLowerCase();
+    if (!cleanTel && !cleanEmail) return alert("Inserisci il tuo numero di telefono, l'email o entrambi.");
     setLoading(true);
     try {
-      const resp = await fetch(`${SCRIPT_URL}?action=getUserEvents&tel=${encodeURIComponent(telRicerca.replace(/\s+/g, ''))}`);
+      const params = new URLSearchParams({
+        action: 'getUserEvents',
+        tel: cleanTel,
+        email: cleanEmail
+      });
+      const resp = await fetch(`${SCRIPT_URL}?${params.toString()}`);
       const data = await resp.json();
       setMieiAppuntamenti(data);
-      if (data.length === 0) alert("Nessun appuntamento trovato per questo numero.");
+      if (data.length === 0) alert("Nessun appuntamento trovato con questi dati.");
     } catch (e) { alert("Errore nella ricerca."); } finally { setLoading(false); }
   };
 
@@ -193,7 +201,11 @@ export default function App() {
       await fetch(SCRIPT_URL, { 
         method: 'POST', 
         mode: 'no-cors', 
-        body: JSON.stringify({ action: 'sendOTP', tel: telRicerca.replace(/\s+/g, '') }) 
+        body: JSON.stringify({ 
+          action: 'sendOTP', 
+          tel: telRicerca.replace(/\s+/g, ''),
+          email: emailRicerca.trim().toLowerCase()
+        }) 
       });
       alert("Abbiamo inviato un codice di conferma alla tua email.");
       setStepDisdetta('codice');
@@ -211,7 +223,8 @@ export default function App() {
           action: 'deleteEventSecure', 
           eventId: appuntamentoDaCancellare.id, 
           otp: codiceInserito,
-          tel: telRicerca.replace(/\s+/g, '')
+          tel: telRicerca.replace(/\s+/g, ''),
+          email: emailRicerca.trim().toLowerCase()
         }) 
       });
       alert("Richiesta inviata. Se il codice è corretto, l'appuntamento verrà rimosso e riceverai una conferma via email.");
@@ -309,8 +322,9 @@ export default function App() {
               <h2 style={{fontWeight:'800', color: '#fff' , marginBottom: '10px', fontSize: '1.6rem', letterSpacing: '1px', textTransform: 'uppercase'}}>I TUOI APPUNTAMENTI</h2>
               {stepDisdetta === 'ricerca' ? (
                 <>
-                  <p style={{fontSize:'0.85rem', opacity:0.7, marginBottom:'20px'}}>Inserisci il tuo numero per gestire le prenotazioni</p>
-                  <input type="tel" placeholder="Cellulare" value={telRicerca} onChange={(e) => setTelRicerca(e.target.value)} style={styles.inputField} />
+                  <p style={{fontSize:'0.85rem', opacity:0.7, marginBottom:'20px'}}>Inserisci il numero, l'email o entrambi per gestire le prenotazioni</p>
+                  <input type="tel" placeholder="Cellulare (opzionale se inserisci email)" value={telRicerca} onChange={(e) => setTelRicerca(e.target.value)} style={styles.inputField} />
+                  <input type="email" placeholder="Email (opzionale se inserisci cellulare)" value={emailRicerca} onChange={(e) => setEmailRicerca(e.target.value)} style={styles.inputField} />
                   <button onClick={cercaAppuntamenti} style={{...styles.mainButton, marginTop:'20px', width:'100%'}} disabled={loading}>{loading ? "RICERCA..." : "VEDI APPUNTAMENTI"}</button>
                   <div style={{marginTop:'30px', width:'100%'}}>
                     {mieiAppuntamenti.map(a => (
